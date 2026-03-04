@@ -1,0 +1,54 @@
+POLITIQUE DE LIVRAISON ET DÉLAIS
+
+1. Délais de livraison standard
+
+Les délais indiqués ci-dessous s'appliquent aux commandes validées et payées avant 14h00 (heure de Paris) les jours ouvrés.
+
+France métropolitaine :
+  - Livraison standard : 3 à 5 jours ouvrés
+  - Livraison express : 1 à 2 jours ouvrés (surcoût de 9,90 € HT)
+  - Livraison le samedi : disponible sur certaines zones (surcoût de 14,90 € HT)
+
+Union Européenne :
+  - Délai standard : 5 à 10 jours ouvrés selon le pays
+  - Livraison express EU : 2 à 4 jours ouvrés (surcoût variable selon destination)
+
+Hors UE :
+  - Délai standard : 10 à 20 jours ouvrés
+  - Des frais de douane et taxes locales peuvent s'appliquer à la charge du destinataire.
+
+2. Suivi de commande
+
+Un email de confirmation avec numéro de tracking est envoyé dès l'expédition. Le suivi en temps réel est disponible sur le portail client et sur le site du transporteur.
+
+En cas de retard supérieur à 48h par rapport au délai annoncé, le client peut ouvrir un ticket de réclamation livraison via le support.
+
+3. Livraisons manquées et re-livraisons
+
+Si le client est absent lors de la première tentative de livraison, le transporteur laisse un avis de passage. Le colis est conservé en agence pendant 15 jours calendaires. Passé ce délai, le colis est retourné à l'expéditeur et un nouvel envoi peut être facturé.
+
+4. Marchandises endommagées à la livraison
+
+En cas de colis visiblement endommagé, le client doit :
+  a) Émettre des réserves précises sur le bon de livraison (ou refuser le colis).
+  b) Notifier le service client dans les 48 heures avec photos.
+  c) Conserver l'emballage d'origine pour une éventuelle expertise.
+
+Passé ce délai de 48 heures, les réclamations pour dommages transit ne pourront plus être prises en charge.
+
+5. Garantie de livraison et engagements SLA logistique
+
+Pour les clients ayant souscrit au contrat Premium Logistics :
+  - Taux de livraison à temps garanti : 98 %
+  - En cas de non-respect, un avoir de 10 % du montant de la commande est automatiquement crédité.
+  - Un rapport mensuel de performance est fourni par l'équipe Supply Chain.
+
+6. Transporteurs partenaires
+
+Nous travaillons avec les transporteurs suivants selon la destination et le poids :
+  - Colissimo (La Poste) – France standard
+  - Chronopost – France express et international
+  - DHL Express – International prioritaire
+  - Geodis – Palettes et fret lourd (B2B uniquement)
+
+Le choix du transporteur est optimisé automatiquement par notre système selon le poids, le volume et la destination de la commande.
