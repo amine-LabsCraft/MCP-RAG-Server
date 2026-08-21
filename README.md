@@ -201,7 +201,7 @@ pytest tests/ -v
 Le moteur SQL refuse toute opération d'écriture via deux couches de protection :
 
 1. **Liste blanche** — seuls `SELECT`, `WITH`, `EXPLAIN`, `PRAGMA` sont autorisés
-2. **Liste noire** — 17 mots-clés bloqués : `INSERT`, `UPDATE`, `DELETE`, `DROP`, `CREATE`, `ALTER`, `REPLACE`, `TRUNCATE`, `ATTACH`, `DETACH`, `VACUUM`, `REINDEX`, `SAVEPOINT`, `ROLLBACK`, `COMMIT`, `BEGIN`, `GRANT`
+2. **Liste noire** — 17 mots-clés bloqués : `INSERT`, `UPDATE`, `DELETE`, `DROP`, `CREATE`, `ALTER`, `REPLACE`, `TRUNCATE`, `ATTACH`, `DETACH`, `VACUUM`, `REINDEX`, `SAVEPOINT`, `ROLLBACK`, `COMMI[...]
 3. **Connexion read-only** — SQLite ouvert en mode `uri=ro`
 
 ---
@@ -209,3 +209,11 @@ Le moteur SQL refuse toute opération d'écriture via deux couches de protection
 ## 📝 Licence
 
 MIT
+
+---
+
+## 👤 Auteur
+
+**Amine Ait Ali**  
+- GitHub: [@amine-LabsCraft](https://github.com/amine-LabsCraft)  
+- Portfolio: [amine-aitali-5752.netlify.app](https://amine-aitali-5752.netlify.app/)
