@@ -86,6 +86,11 @@ def rag_get(doc_id: str, chunk_id: str) -> dict[str, Any] | None:
     return store.get_chunk(doc_id=doc_id, chunk_id=chunk_id)
 
 
+def warm_up() -> None:
+    """Load the embedding model and the index ahead of the first search."""
+    _get_store()
+
+
 def is_index_empty() -> bool:
     store = _get_store()
     return store.total_chunks == 0

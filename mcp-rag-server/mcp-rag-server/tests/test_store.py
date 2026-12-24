@@ -90,6 +90,18 @@ class TestVectorStore:
         assert store.total_chunks == 0
         assert store.search(_random_vec(), top_k=5) == []
 
+    def test_search_after_clear_and_reingest(self, store: VectorStore):
+        """Regression: `ingest_docs.py --reset` left the index unsearchable."""
+        chunks = [_fake_chunk(i) for i in range(3)]
+        vecs = np.eye(3, DIM, dtype=np.float32)
+        store.add_chunks(chunks, vecs)
+        store.clear()
+        store.add_chunks(chunks, vecs)
+
+        for i in range(3):
+            results = store.search(vecs[i], top_k=1)
+            assert [r["chunk_id"] for r in results] == [f"chunk{i}"]
+
     def test_persist_and_reload(self, tmp_path: Path):
         """Index persists across VectorStore instances."""
         index_dir = tmp_path / "persistent_index"

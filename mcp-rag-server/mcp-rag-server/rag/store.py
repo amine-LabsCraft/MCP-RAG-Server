@@ -126,6 +126,8 @@ class VectorStore:
         """Remove all data (useful for re-ingestion from scratch)."""
         self._index.reset()
         self._conn.execute("DELETE FROM chunks")
+        # Restart rowids at 1: search() maps FAISS position N to rowid N + 1.
+        self._conn.execute("DELETE FROM sqlite_sequence WHERE name = 'chunks'")
         self._conn.commit()
         self.save()
         logger.info("Store cleared.")

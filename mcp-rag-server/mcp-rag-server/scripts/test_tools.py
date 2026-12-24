@@ -27,6 +27,7 @@ from rich.table import Table  # noqa: E402
 
 from mcp_server.db_tool import db_query  # noqa: E402
 from mcp_server.rag_tools import rag_search, rag_get  # noqa: E402
+from rag.retriever import is_index_empty  # noqa: E402
 
 console = Console()
 PASS = "[bold green]✓ PASS[/bold green]"
@@ -118,7 +119,9 @@ try:
     results = rag_search(query="return policy refund procedure", top_k=3)
     console.print_json(json.dumps(results))
 
-    if not results:
+    if not results and not is_index_empty():
+        check("rag_search finds indexed passages", False, "index and metadata are out of sync")
+    elif not results:
         console.print(
             "[yellow]  ⚠  Index is empty – run: python scripts/ingest_docs.py[/yellow]"
         )

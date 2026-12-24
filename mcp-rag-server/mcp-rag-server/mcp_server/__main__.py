@@ -23,6 +23,7 @@ from mcp.server.models import InitializationOptions
 from mcp_server.db_tool import db_query as _db_query
 from mcp_server.rag_tools import rag_get as _rag_get
 from mcp_server.rag_tools import rag_search as _rag_search
+from rag import retriever
 from rag.config import configure_logging
 
 configure_logging()
@@ -190,6 +191,20 @@ async def call_tool(
 
 # ── Main ──────────────────────────────────────────────────────────────────────
 
+def _warm_up() -> None:
+    """
+    Load the search engine before the server starts listening on stdin.
+
+    On Windows, importing the ML libraries while another thread is blocked
+    reading stdin hangs until the next message arrives.
+    """
+    try:
+        retriever.warm_up()
+    except Exception:  # noqa: BLE001
+        # db_query does not need the search engine: keep the server usable.
+        logger.exception("Search engine could not be loaded at startup")
+
+
 async def _main() -> None:
     logger.info("Starting MCP RAG Server (stdio transport)…")
     async with mcp.server.stdio.stdio_server() as (read_stream, write_stream):
@@ -204,4 +219,5 @@ async def _main() -> None:
 if __name__ == "__main__":
     import asyncio
 
+    _warm_up()
     asyncio.run(_main())
