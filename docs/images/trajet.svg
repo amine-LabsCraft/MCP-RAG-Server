@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 530" role="img">
+<title>Trajet d'une question : Claude Desktop, serveur MCP, puis l'un des trois outils db_query, rag_search ou rag_get, et retour avec la réponse. Tout ce trajet se fait sur votre ordinateur.</title>
+<style>
+text { font-family: "Segoe UI", system-ui, sans-serif; fill: #ffffff; }
+.h { font-size: 26px; font-weight: 700; text-anchor: middle; }
+.d { font-size: 21px; fill: #b9d3cc; }
+.mid { text-anchor: middle; }
+.mono { font-size: 26px; font-weight: 700; font-family: Consolas, "SFMono-Regular", Menlo, monospace; }
+.src { font-size: 25px; font-weight: 700; text-anchor: middle; }
+.tag { font-size: 22px; font-weight: 700; fill: #1c332d; }
+.card, .tc { fill: #18372f; stroke: #2f5a4e; stroke-width: 3; }
+.t0 { stroke: #ffc857; }
+.pk { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .pk { animation-duration: 12s; animation-timing-function: linear; animation-iteration-count: infinite; }
+  .tc { animation: on 12s linear infinite; }
+  .t1 { animation-delay: -8s; }
+  .t2 { animation-delay: -4s; }
+}
+@keyframes on { 0%, 6% { stroke: #2f5a4e; } 9%, 27% { stroke: #ffc857; } 32%, 100% { stroke: #2f5a4e; } }
+@keyframes r0 {
+  0.00% { transform: translate(280px, 262px); opacity: 1; fill: #ffffff; }
+  2.13% { transform: translate(390px, 262px); opacity: 1; fill: #ffffff; }
+  6.38% { transform: translate(610px, 262px); opacity: 1; fill: #ffffff; }
+  9.47% { transform: translate(690px, 124px); opacity: 1; fill: #ffffff; }
+  14.11% { transform: translate(930px, 124px); opacity: 1; fill: #ffffff; }
+  15.00% { transform: translate(976px, 124px); opacity: 1; fill: #ffffff; }
+  17.00% { transform: translate(976px, 142px); opacity: 1; fill: #ffc857; }
+  17.89% { transform: translate(930px, 142px); opacity: 1; fill: #ffc857; }
+  22.52% { transform: translate(690px, 142px); opacity: 1; fill: #ffc857; }
+  25.63% { transform: translate(610px, 282px); opacity: 1; fill: #ffc857; }
+  29.88% { transform: translate(390px, 282px); opacity: 1; fill: #ffc857; }
+  32.00% { transform: translate(280px, 282px); opacity: 1; fill: #ffc857; }
+  32.60% { transform: translate(280px, 282px); opacity: 0; fill: #ffc857; }
+  100.00% { transform: translate(280px, 282px); opacity: 0; fill: #ffc857; }
+}
+@keyframes r1 {
+  0.00% { transform: translate(280px, 262px); opacity: 1; fill: #ffffff; }
+  2.37% { transform: translate(390px, 262px); opacity: 1; fill: #ffffff; }
+  7.11% { transform: translate(610px, 262px); opacity: 1; fill: #ffffff; }
+  8.84% { transform: translate(690px, 264px); opacity: 1; fill: #ffffff; }
+  14.01% { transform: translate(930px, 264px); opacity: 1; fill: #ffffff; }
+  15.00% { transform: translate(976px, 264px); opacity: 1; fill: #ffffff; }
+  17.00% { transform: translate(976px, 282px); opacity: 1; fill: #ffc857; }
+  17.99% { transform: translate(930px, 282px); opacity: 1; fill: #ffc857; }
+  23.16% { transform: translate(690px, 282px); opacity: 1; fill: #ffc857; }
+  24.89% { transform: translate(610px, 282px); opacity: 1; fill: #ffc857; }
+  29.63% { transform: translate(390px, 282px); opacity: 1; fill: #ffc857; }
+  32.00% { transform: translate(280px, 282px); opacity: 1; fill: #ffc857; }
+  32.60% { transform: translate(280px, 282px); opacity: 0; fill: #ffc857; }
+  100.00% { transform: translate(280px, 282px); opacity: 0; fill: #ffc857; }
+}
+@keyframes r2 {
+  0.00% { transform: translate(280px, 262px); opacity: 1; fill: #ffffff; }
+  2.12% { transform: translate(390px, 262px); opacity: 1; fill: #ffffff; }
+  6.35% { transform: translate(610px, 262px); opacity: 1; fill: #ffffff; }
+  9.49% { transform: translate(690px, 404px); opacity: 1; fill: #ffffff; }
+  14.11% { transform: translate(930px, 404px); opacity: 1; fill: #ffffff; }
+  15.00% { transform: translate(976px, 404px); opacity: 1; fill: #ffffff; }
+  17.00% { transform: translate(976px, 422px); opacity: 1; fill: #ffc857; }
+  17.89% { transform: translate(930px, 422px); opacity: 1; fill: #ffc857; }
+  22.52% { transform: translate(690px, 422px); opacity: 1; fill: #ffc857; }
+  25.63% { transform: translate(610px, 282px); opacity: 1; fill: #ffc857; }
+  29.88% { transform: translate(390px, 282px); opacity: 1; fill: #ffc857; }
+  32.00% { transform: translate(280px, 282px); opacity: 1; fill: #ffc857; }
+  32.60% { transform: translate(280px, 282px); opacity: 0; fill: #ffc857; }
+  100.00% { transform: translate(280px, 282px); opacity: 0; fill: #ffc857; }
+}
+</style>
+<rect width="1200" height="530" rx="16" fill="#0f2622"/>
+<rect x="24" y="40" width="1152" height="466" rx="18" fill="none" stroke="#2f5a4e" stroke-width="3" stroke-dasharray="10 10"/>
+<rect x="56" y="20" width="250" height="40" rx="20" fill="#ffc857"/><text class="tag" x="78" y="48">Sur votre ordinateur</text>
+<path d="M280 272H390M610 272C660 272 640 132 690 132M930 132H980M610 272C660 272 640 272 690 272M930 272H980M610 272C660 272 640 412 690 412M930 412H980" fill="none" stroke="#2f5a4e" stroke-width="6"/>
+<rect class="card" x="54" y="207" width="226" height="130" rx="16"/><text class="h" x="167" y="264">Claude Desktop</text><text class="d mid" x="167" y="298">Pose la question</text>
+<rect class="card" x="390" y="207" width="220" height="130" rx="16"/><text class="h" x="500" y="264">Serveur MCP</text><text class="d mid" x="500" y="298">Ouvre le bon rayon</text>
+<rect class="tc t0" x="690" y="82" width="240" height="100" rx="14"/><text class="mono" x="712" y="126">db_query</text><text class="d" x="712" y="158">Lit avec du SQL</text><path d="M980 98V166A85 14 0 0 0 1150 166V98" fill="#234a40"/><ellipse cx="1065" cy="98" rx="85" ry="14" fill="#2f5a4e"/><text class="src" x="1065" y="140">app.db</text><text class="d mid" x="1065" y="166">Vos chiffres</text>
+<rect class="tc t1" x="690" y="222" width="240" height="100" rx="14"/><text class="mono" x="712" y="266">rag_search</text><text class="d" x="712" y="298">Cherche par le sens</text><path d="M980 238V306A85 14 0 0 0 1150 306V238" fill="#234a40"/><ellipse cx="1065" cy="238" rx="85" ry="14" fill="#2f5a4e"/><text class="src" x="1065" y="280">FAISS</text><text class="d mid" x="1065" y="306">L'index</text>
+<rect class="tc t2" x="690" y="362" width="240" height="100" rx="14"/><text class="mono" x="712" y="406">rag_get</text><text class="d" x="712" y="438">Rapporte le texte</text><path d="M980 378V446A85 14 0 0 0 1150 446V378" fill="#234a40"/><ellipse cx="1065" cy="378" rx="85" ry="14" fill="#2f5a4e"/><text class="src" x="1065" y="420">meta.db</text><text class="d mid" x="1065" y="446">Les passages</text>
+<circle class="pk" style="animation-name: r0; animation-delay: 0s" r="10" fill="#ffffff" stroke="#0f2622" stroke-width="3"/>
+<circle class="pk" style="animation-name: r1; animation-delay: -8s" r="10" fill="#ffffff" stroke="#0f2622" stroke-width="3"/>
+<circle class="pk" style="animation-name: r2; animation-delay: -4s" r="10" fill="#ffffff" stroke="#0f2622" stroke-width="3"/>
+<circle cx="70" cy="440" r="9" fill="#ffffff"/><text class="d" x="90" y="447">La question part</text>
+<circle cx="70" cy="474" r="9" fill="#ffc857"/><text class="d" x="90" y="481">Le résultat revient</text>
+</svg>

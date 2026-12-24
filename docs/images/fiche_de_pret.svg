@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" role="img">
+<title>Fiche de prêt : MCP RAG Server, par Amine Ait Ali. Emprunteur : vous. Retour prévu : jamais. Tampon : licence MIT.</title>
+<style>
+text { font-family: "Segoe UI", system-ui, sans-serif; fill: #ffffff; }
+.k { font-size: 24px; fill: #6b7a70; }
+.head { font-size: 27px; font-weight: 700; fill: #2f6b59; }
+.name { font-size: 70px; font-weight: 700; fill: #1c332d; }
+.v { font-size: 33px; font-weight: 700; fill: #1c332d; }
+.stamp { transform: rotate(-9deg); transform-origin: 990px 150px; }
+.stamp text { fill: #c8402c; font-weight: 700; text-anchor: middle; }
+.ink { stroke-dasharray: 620; stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .stamp { animation: stamp 9s ease-in infinite; }
+  .ink { animation: ink 9s ease-out infinite; }
+  .card { animation: bump 9s linear infinite; }
+}
+@keyframes stamp { 0%, 24% { transform: rotate(-9deg) scale(1.9); opacity: 0; } 28%, 95% { transform: rotate(-9deg) scale(1); opacity: 1; } 99%, 100% { transform: rotate(-9deg) scale(1); opacity: 0; } }
+@keyframes ink { 0%, 3% { stroke-dashoffset: 620; } 20%, 100% { stroke-dashoffset: 0; } }
+@keyframes bump { 0%, 27.5% { transform: none; } 28.5% { transform: translateY(5px); } 30%, 100% { transform: none; } }
+</style>
+<rect width="1200" height="430" rx="16" fill="#0f2622"/>
+<g class="card">
+<rect x="48" y="40" width="1104" height="350" rx="12" fill="#f7f1e1"/>
+<path d="M48 104H1152" stroke="#e0a59a" stroke-width="3"/>
+<path d="M88 288H1112" stroke="#d8cfb8" stroke-width="3"/>
+<path d="M430 288V366M760 288V366" stroke="#d8cfb8" stroke-width="3"/>
+<text class="head" x="88" y="83">Fiche de prêt : MCP RAG Server</text>
+<text class="k" x="90" y="152">Auteur</text>
+<text class="name" x="86" y="226">Amine Ait Ali</text>
+<path class="ink" d="M90 248C220 236 340 258 470 244S640 250 690 240" fill="none" stroke="#ffc857" stroke-width="7" stroke-linecap="round"/>
+<text class="k" x="90" y="322">Emprunteur</text><text class="v" x="90" y="360">Vous</text>
+<text class="k" x="456" y="322">Retour prévu</text><text class="v" x="456" y="360">Jamais</text>
+<text class="k" x="786" y="322">Conditions</text><text class="v" x="786" y="360">Licence MIT</text>
+<g class="stamp"><rect x="860" y="96" width="260" height="112" rx="12" fill="none" stroke="#c8402c" stroke-width="7"/><text x="990" y="148" style="font-size: 42px">MIT</text><text x="990" y="186" style="font-size: 25px">Emprunt libre</text></g>
+</g>
+</svg>

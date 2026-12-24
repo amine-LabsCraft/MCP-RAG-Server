@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 410" role="img">
+<title>Trois contrôles protègent la base. SELECT passe. DELETE est refusé au premier contrôle. SELECT suivi de DROP TABLE est refusé au deuxième.</title>
+<style>
+text { font-family: "Segoe UI", system-ui, sans-serif; fill: #ffffff; }
+.n { font-size: 25px; font-weight: 700; text-anchor: middle; }
+.s { font-size: 21px; fill: #b9d3cc; text-anchor: middle; }
+.sql { font-size: 24px; font-weight: 700; fill: #1c332d; text-anchor: middle; font-family: Consolas, "SFMono-Regular", Menlo, monospace; }
+.no { font-size: 25px; font-weight: 700; fill: #ff8a75; }
+.yes { font-size: 25px; font-weight: 700; fill: #7be0b0; text-anchor: middle; }
+.p0 { transform: translateX(1050px); }
+.p1 { transform: translateX(508px); }
+.p2 { transform: translateX(728px); }
+@media (prefers-reduced-motion: no-preference) {
+  .p0 { animation: go0 9s ease-in-out infinite; }
+  .p1 { animation: go1 9s ease-in-out infinite; }
+  .p2 { animation: go2 9s ease-in-out infinite; }
+  .no, .yes { animation: verdict 9s linear infinite; }
+}
+@keyframes go0 { 0% { transform: translateX(-10px); } 38%, 92% { transform: translateX(1050px); opacity: 1; } 97%, 100% { transform: translateX(1050px); opacity: 0; } }
+@keyframes go1 { 0% { transform: translateX(-10px); } 20% { transform: translateX(512px); } 23% { transform: translateX(486px); } 26%, 92% { transform: translateX(508px); opacity: 1; } 97%, 100% { transform: translateX(508px); opacity: 0; } }
+@keyframes go2 { 0% { transform: translateX(-10px); } 29% { transform: translateX(732px); } 32% { transform: translateX(706px); } 35%, 92% { transform: translateX(728px); opacity: 1; } 97%, 100% { transform: translateX(728px); opacity: 0; } }
+@keyframes verdict { 0%, 38% { opacity: 0; } 42%, 92% { opacity: 1; } 97%, 100% { opacity: 0; } }
+</style>
+<defs><clipPath id="g"><rect width="1200" height="410" rx="16"/></clipPath></defs>
+<g clip-path="url(#g)">
+<rect width="1200" height="410" fill="#0f2622"/>
+<path d="M0 142H1070M0 238H513M0 334H733" stroke="#18372f" stroke-width="10"/>
+<rect x="513" y="92" width="14" height="292" rx="7" fill="#2f5a4e"/><text class="n" x="520" y="46">Premier mot</text><text class="s" x="520" y="74">4 autorisés</text>
+<rect x="733" y="92" width="14" height="292" rx="7" fill="#2f5a4e"/><text class="n" x="740" y="46">Mots interdits</text><text class="s" x="740" y="74">18 bloqués</text>
+<rect x="953" y="92" width="14" height="292" rx="7" fill="#2f5a4e"/><text class="n" x="960" y="46">Lecture seule</text><text class="s" x="960" y="74">mode=ro</text>
+<g class="p0"><rect x="-340" y="112" width="340" height="60" rx="30" fill="#7be0b0"/><text class="sql" x="-170" y="150">SELECT * FROM orders</text></g>
+<g class="p1"><rect x="-340" y="208" width="340" height="60" rx="30" fill="#ff8a75"/><text class="sql" x="-170" y="246">DELETE FROM products</text></g>
+<g class="p2"><rect x="-470" y="304" width="470" height="60" rx="30" fill="#ff8a75"/><text class="sql" x="-235" y="342">SELECT 1; DROP TABLE products</text></g>
+<path d="M1070 118V204A50 13 0 0 0 1170 204V118" fill="#2b5248"/><ellipse cx="1120" cy="118" rx="50" ry="13" fill="#ffc857"/><text class="s" x="1120" y="172" style="fill: #ffffff">app.db</text>
+<text class="yes" x="1120" y="256">Accepté</text>
+<text class="no" x="545" y="247">Refusé</text><text class="no" x="765" y="343">Refusé</text>
+</g>
+</svg>

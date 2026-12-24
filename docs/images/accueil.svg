@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" role="img">
+<title>MCP RAG Server : posez une question, Claude cherche chez vous. Une bibliothèque où un tiroir ou un livre s'éclaire selon la question.</title>
+<style>
+text { font-family: "Segoe UI", system-ui, sans-serif; fill: #ffffff; }
+.open { font-size: 27px; font-weight: 600; fill: #ffc857; }
+.title { font-size: 66px; font-weight: 700; }
+.sub { font-size: 28px; fill: #b9d3cc; }
+.ask { font-size: 28px; font-weight: 600; fill: #1c332d; }
+.tool { font-size: 25px; font-weight: 700; fill: #1c332d; font-family: Consolas, "SFMono-Regular", Menlo, monospace; }
+.where { font-size: 25px; fill: #b9d3cc; }
+.q1, .q2 { opacity: 0; }
+.drawer { transform: translateY(10px); }
+@media (prefers-reduced-motion: no-preference) {
+  .q { animation: ask 15s linear infinite; }
+  .q1 { animation-delay: -10s; }
+  .q2 { animation-delay: -5s; }
+  .drawer { animation: slide 15s ease-in-out infinite; }
+  .b1 { animation: pick 15s ease-in-out -10s infinite; }
+  .b2 { animation: pick 15s ease-in-out -5s infinite; }
+  .drawer .face { animation: tint 15s ease-in-out infinite; }
+  .b1 rect { animation: tint 15s ease-in-out -10s infinite; }
+  .b2 rect { animation: tint 15s ease-in-out -5s infinite; }
+  .lamp { animation: glow 5s ease-in-out infinite; }
+}
+@keyframes ask { 0% { opacity: 0; } 2%, 31% { opacity: 1; } 33.3%, 100% { opacity: 0; } }
+@keyframes slide { 0%, 6% { transform: translateY(0); } 11%, 29% { transform: translateY(12px); } 34%, 100% { transform: translateY(0); } }
+@keyframes pick { 0%, 6% { transform: translateY(0); } 11%, 29% { transform: translateY(-26px); } 34%, 100% { transform: translateY(0); } }
+@keyframes tint { 6% { fill: #4b7c6f; } 11%, 29% { fill: #ffc857; } 34% { fill: #4b7c6f; } }
+@keyframes glow { 0%, 100% { opacity: .16; } 50% { opacity: .26; } }
+</style>
+<defs><clipPath id="f"><rect width="1200" height="430" rx="16"/></clipPath>
+<radialGradient id="l"><stop stop-color="#ffc857"/><stop offset="1" stop-color="#ffc857" stop-opacity="0"/></radialGradient></defs>
+<g clip-path="url(#f)">
+<rect width="1200" height="430" fill="#0f2622"/>
+<ellipse class="lamp" cx="920" cy="200" rx="380" ry="260" fill="url(#l)" opacity=".2"/>
+<circle cx="71" cy="63" r="9" fill="#ffc857"/><text class="open" x="92" y="72">Le guichet est ouvert</text>
+<text class="title" x="58" y="150">MCP RAG Server</text>
+<text class="sub" x="62" y="200">Posez une question, Claude cherche chez vous</text>
+<path d="M76 248H560Q580 248 580 268V300Q580 320 560 320H104L78 338V320Q60 318 60 300V268Q60 248 76 248Z" fill="#ffffff"/>
+<g class="q q0"><text class="ask" x="92" y="294">Quel est le chiffre d'affaires ?</text><rect x="60" y="342" width="172" height="46" rx="23" fill="#ffc857"/><text class="tool" x="82" y="373">db_query</text><text class="where" x="250" y="373">la base SQLite</text></g>
+<g class="q q1"><text class="ask" x="92" y="294">Quels délais pour l'Europe ?</text><rect x="60" y="342" width="204" height="46" rx="23" fill="#ffc857"/><text class="tool" x="82" y="373">rag_search</text><text class="where" x="282" y="373">les documents</text></g>
+<g class="q q2"><text class="ask" x="92" y="294">Citez la politique de retours</text><rect x="60" y="342" width="156" height="46" rx="23" fill="#ffc857"/><text class="tool" x="82" y="373">rag_get</text><text class="where" x="234" y="373">le passage exact</text></g>
+<g><rect x="690" y="72" width="38" height="124" rx="4" fill="#d98f4e"/><path d="M696 90H722M696 176H722" stroke="#0f2622" stroke-opacity=".45" stroke-width="4"/></g>
+<g><rect x="733" y="90" width="28" height="106" rx="4" fill="#8a7bb5"/><path d="M739 108H755M739 176H755" stroke="#0f2622" stroke-opacity=".45" stroke-width="4"/></g>
+<g><rect x="766" y="100" width="28" height="96" rx="4" fill="#e2d3ad"/><path d="M772 118H788M772 176H788" stroke="#0f2622" stroke-opacity=".45" stroke-width="4"/></g>
+<g><rect x="799" y="90" width="32" height="106" rx="4" fill="#d98f4e"/><path d="M805 108H825M805 176H825" stroke="#0f2622" stroke-opacity=".45" stroke-width="4"/></g>
+<g><rect x="836" y="72" width="24" height="124" rx="4" fill="#cdb06a"/><path d="M842 90H854M842 176H854" stroke="#0f2622" stroke-opacity=".45" stroke-width="4"/></g>
+<g class="b1"><rect x="865" y="78" width="38" height="118" rx="4" fill="#e2d3ad"/><path d="M871 96H897M871 176H897" stroke="#0f2622" stroke-opacity=".45" stroke-width="4"/></g>
+<g><rect x="908" y="100" width="24" height="96" rx="4" fill="#5b8fb9"/><path d="M914 118H926M914 176H926" stroke="#0f2622" stroke-opacity=".45" stroke-width="4"/></g>
+<g><rect x="937" y="100" width="28" height="96" rx="4" fill="#4f9b95"/><path d="M943 118H959M943 176H959" stroke="#0f2622" stroke-opacity=".45" stroke-width="4"/></g>
+<g><rect x="970" y="72" width="32" height="124" rx="4" fill="#3f7f6c"/><path d="M976 90H996M976 176H996" stroke="#0f2622" stroke-opacity=".45" stroke-width="4"/></g>
+<g><rect x="1007" y="80" width="28" height="116" rx="4" fill="#8a7bb5"/><path d="M1013 98H1029M1013 176H1029" stroke="#0f2622" stroke-opacity=".45" stroke-width="4"/></g>
+<g><rect x="1040" y="100" width="24" height="96" rx="4" fill="#e2d3ad"/><path d="M1046 118H1058M1046 176H1058" stroke="#0f2622" stroke-opacity=".45" stroke-width="4"/></g>
+<g><rect x="1069" y="72" width="32" height="124" rx="4" fill="#d98f4e"/><path d="M1075 90H1095M1075 176H1095" stroke="#0f2622" stroke-opacity=".45" stroke-width="4"/></g>
+<g><rect x="1106" y="80" width="32" height="116" rx="4" fill="#8a7bb5"/><path d="M1112 98H1132M1112 176H1132" stroke="#0f2622" stroke-opacity=".45" stroke-width="4"/></g>
+<rect x="676" y="196" width="490" height="14" rx="4" fill="#8a5a33"/>
+<g><rect x="690" y="276" width="32" height="96" rx="4" fill="#3f7f6c"/><path d="M696 294H716M696 352H716" stroke="#0f2622" stroke-opacity=".45" stroke-width="4"/></g>
+<g><rect x="727" y="248" width="24" height="124" rx="4" fill="#c96a5b"/><path d="M733 266H745M733 352H745" stroke="#0f2622" stroke-opacity=".45" stroke-width="4"/></g>
+<g><rect x="756" y="248" width="32" height="124" rx="4" fill="#4f9b95"/><path d="M762 266H782M762 352H782" stroke="#0f2622" stroke-opacity=".45" stroke-width="4"/></g>
+<g class="b2"><rect x="793" y="254" width="38" height="118" rx="4" fill="#d98f4e"/><path d="M799 272H825M799 352H825" stroke="#0f2622" stroke-opacity=".45" stroke-width="4"/></g>
+<g><rect x="836" y="276" width="28" height="96" rx="4" fill="#cdb06a"/><path d="M842 294H858M842 352H858" stroke="#0f2622" stroke-opacity=".45" stroke-width="4"/></g>
+<g><rect x="869" y="248" width="38" height="124" rx="4" fill="#3f7f6c"/><path d="M875 266H901M875 352H901" stroke="#0f2622" stroke-opacity=".45" stroke-width="4"/></g>
+<g><rect x="912" y="266" width="24" height="106" rx="4" fill="#c96a5b"/><path d="M918 284H930M918 352H930" stroke="#0f2622" stroke-opacity=".45" stroke-width="4"/></g>
+<g><rect x="960" y="244" width="190" height="128" rx="8" fill="#2b5248"/><rect x="972" y="254" width="166" height="32" rx="5" fill="#2f5a4e"/><rect x="1035" y="266" width="40" height="8" rx="4" fill="#0f2622"/>
+<rect x="972" y="332" width="166" height="32" rx="5" fill="#2f5a4e"/><rect x="1035" y="344" width="40" height="8" rx="4" fill="#0f2622"/>
+<g class="drawer"><rect class="face" x="966" y="290" width="178" height="34" rx="5" fill="#ffc857"/><rect x="1035" y="303" width="40" height="8" rx="4" fill="#0f2622"/></g></g>
+<rect x="676" y="372" width="490" height="14" rx="4" fill="#8a5a33"/>
+</g>
+</svg>

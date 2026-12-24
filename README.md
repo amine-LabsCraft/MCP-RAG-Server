@@ -1,219 +1,398 @@
-# 🤖 MCP RAG Server
+<p align="center">
+  <img src="./docs/images/accueil.svg" alt="MCP RAG Server : posez une question, Claude cherche chez vous. Dans une bibliothèque, un tiroir ou un livre s'éclaire selon la question." width="100%">
+</p>
 
-Un serveur MCP local qui connecte **Claude Desktop** à votre base de données SQLite et vos documents internes — sans cloud, sans Docker, sans clé API.
+<div align="center">
 
-Posez des questions en langage naturel et Claude interroge automatiquement vos données.
+# 📚 MCP RAG Server
+
+**Vous posez une question en français. Claude ouvre le bon tiroir de votre base ou le bon passage de vos documents, puis vous répond en citant sa source.**
+
+![Python](https://img.shields.io/badge/Python-3.11_|_3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![MCP](https://img.shields.io/badge/MCP-stdio-1C332D?style=for-the-badge)
+![Claude Desktop](https://img.shields.io/badge/Claude-Desktop-D97757?style=for-the-badge&logo=claude&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-lecture_seule-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
+![FAISS](https://img.shields.io/badge/FAISS-index_local-2F6B59?style=for-the-badge)
+
+[👋 Bienvenue](#-bienvenue-au-guichet) •
+[🧭 Le trajet](#-le-trajet-dune-question) •
+[🔎 La recherche](#-chercher-par-le-sens) •
+[🔒 La sécurité](#-lire-oui-écrire-non) •
+[💬 Essayer](#-à-vous-de-demander) •
+[🚀 Installer](#-ouvrir-le-guichet) •
+[🔧 En cas de panne](#-en-cas-de-panne)
+
+</div>
 
 ---
 
-## ✨ Fonctionnalités
+## 👋 Bienvenue au guichet
 
-- **`db_query`** — Interroge une base SQLite en lecture seule via SQL généré automatiquement
-- **`rag_search`** — Recherche sémantique dans vos documents `.txt` / `.md` (FAISS + sentence-transformers)
-- **`rag_get`** — Récupère un passage exact pour citation avec `doc_id` + `chunk_id`
-- **Sécurité SQL** — Bloque automatiquement INSERT / UPDATE / DELETE / DROP et toute écriture
-- **100% local** — Embeddings via `all-MiniLM-L6-v2` (sentence-transformers), pas de clé API requise
+Imaginez un bibliothécaire qui connaît vos chiffres et vos procédures. Ce serveur **MCP** joue ce rôle pour **Claude Desktop** : il lui ouvre une base SQLite et un dossier de documents, sans Docker et sans clé API.
+
+| 🧰 3 | 🗄️ 4 | 📄 4 | 🔖 14 |
+|:---:|:---:|:---:|:---:|
+| outils pour Claude | tables de démo | documents de démo | passages indexés |
+
+> [!NOTE]
+> Votre base, vos documents et l'index restent sur votre ordinateur. Seuls les résultats utiles à la réponse sont transmis à Claude.
 
 ---
 
-## 🏗️ Architecture
+## 🧭 Le trajet d'une question
 
+<p align="center">
+  <img src="./docs/images/trajet.svg" alt="Trajet d'une question : Claude Desktop, serveur MCP, puis db_query, rag_search ou rag_get, et retour avec le résultat. Tout se passe sur votre ordinateur." width="100%">
+</p>
+
+**Ouvrez un outil pour voir ce qu'il sait faire.**
+
+<details>
+<summary><b>🗄️ <code>db_query</code></b>, celui qui compte · <code>mcp_server/db_tool.py</code></summary>
+
+<br>
+
+Claude écrit la requête SQL, l'outil l'exécute en lecture seule sur `data/app.db`.
+
+| Reçoit | Renvoie |
+|---|---|
+| `sql`, et `params` si besoin | `columns`, `rows`, `row_count`, `elapsed_ms` |
+
+</details>
+
+<details>
+<summary><b>🔎 <code>rag_search</code></b>, celui qui comprend · <code>mcp_server/rag_tools.py</code></summary>
+
+<br>
+
+Il trouve les passages dont le sens est proche de la question, même quand les mots sont différents.
+
+| Reçoit | Renvoie, pour chaque passage |
+|---|---|
+| `query`, `top_k` de 1 à 20 (5 par défaut), `filters` par document ou par titre | `doc_id`, `chunk_id`, `title`, un extrait de 300 caractères au maximum et un `score` |
+
+</details>
+
+<details>
+<summary><b>🔖 <code>rag_get</code></b>, celui qui cite · <code>mcp_server/rag_tools.py</code></summary>
+
+<br>
+
+Il rapporte le texte complet d'un passage, pour une citation exacte.
+
+| Reçoit | Renvoie |
+|---|---|
+| `doc_id` et `chunk_id`, fournis par `rag_search` | `title` et `content` |
+
+</details>
+
+---
+
+## 🔎 Chercher par le sens
+
+Chaque passage devient un point. La question aussi. Il ne reste qu'à regarder **quels points sont ses voisins**.
+
+<p align="center">
+  <img src="./docs/images/recherche.svg" alt="La question « Quels délais de livraison pour l'Europe ? » se place parmi 14 passages. Les plus proches : Livraison passage 1 (0,57), Livraison passage 2 (0,37), Commerciale passage 1 (0,36)." width="100%">
+</p>
+
+Cette carte vient des vrais documents de démo, et les scores sont ceux du moteur. Seules les distances sont approximatives : 384 dimensions tiennent mal sur une image plate.
+
+<details>
+<summary><b>⚙️ Ce qui se passe en coulisses</b></summary>
+
+<br>
+
+1. **Découper** : chaque document est coupé en passages de 1 000 caractères environ, avec 150 caractères en commun, de préférence à la fin d'un paragraphe.
+2. **Traduire en vecteurs** : le modèle `all-MiniLM-L6-v2` transforme chaque passage en 384 nombres, sur votre machine.
+3. **Ranger** : les vecteurs vont dans un index FAISS, les textes dans une base SQLite, `meta.db`.
+4. **Comparer** : la question suit le même chemin, puis FAISS classe les passages par similarité cosinus.
+
+</details>
+
+---
+
+## 🔒 Lire oui, écrire non
+
+Claude peut consulter votre base, jamais la modifier. Chaque requête passe **trois contrôles**.
+
+<p align="center">
+  <img src="./docs/images/securite.svg" alt="Trois contrôles protègent la base. SELECT passe. DELETE est refusé au premier contrôle. SELECT suivi de DROP TABLE est refusé au deuxième." width="100%">
+</p>
+
+<details>
+<summary><b>🛂 Le détail des trois contrôles</b></summary>
+
+<br>
+
+| Contrôle | Règle |
+|---|---|
+| Premier mot | Seuls `SELECT`, `WITH`, `EXPLAIN` et `PRAGMA` sont acceptés |
+| Mots interdits | 18 mots-clés sont bloqués partout dans la requête |
+| Lecture seule | SQLite ouvre le fichier avec `mode=ro` |
+
+Les 18 mots-clés : `INSERT`, `UPDATE`, `DELETE`, `DROP`, `CREATE`, `ALTER`, `REPLACE`, `TRUNCATE`, `ATTACH`, `DETACH`, `VACUUM`, `REINDEX`, `SAVEPOINT`, `ROLLBACK`, `COMMIT`, `BEGIN`, `GRANT`, `REVOKE`.
+
+</details>
+
+---
+
+## 💬 À vous de demander
+
+Copiez une question dans Claude Desktop, puis comparez avec la réponse attendue.
+
+| Votre question | Outil | À retrouver dans la réponse |
+|---|---|---|
+| Quel est le chiffre d'affaires par catégorie, pour les commandes terminées ? | `db_query` | `Furniture` en tête, avec 3 543 |
+| Quels sont les 3 meilleurs clients ? | `db_query` | Beta Industries, Acme Corp, Gamma LLC |
+| Quels délais de livraison pour l'Europe ? | `rag_search` | 5 à 10 jours ouvrés |
+| Quelle remise pour une commande de 6 000 € ? | `rag_search` | 10 % |
+| Sous quel délai le support répond-il à un incident critique ? | `rag_search` | 1 heure |
+| Cite le passage exact sur le droit de rétractation. | `rag_search` + `rag_get` | 14 jours calendaires |
+
+Envie de corser le jeu ? Posez **deux questions en une** :
+
+```text
+Quel est le chiffre d'affaires de février 2025 par catégorie,
+et quelle est la procédure pour accorder une remise exceptionnelle ?
 ```
-Claude Desktop
-    │  (stdio)
-    ▼
-mcp_server/__main__.py
-    ├── db_tool.py        → SQL read-only → data/app.db
-    └── rag_tools.py      → rag_search / rag_get
-            │
-            ▼
-        rag/retriever.py
-            ├── embedder.py   (sentence-transformers, local)
-            └── store.py      (FAISS index + SQLite metadata)
-                    │
-                    └── data/index/   (index vectoriel persistant)
-```
+
+D'autres idées vous attendent dans [`demo_questions.md`](./mcp-rag-server/mcp-rag-server/scripts/demo_questions.md).
 
 ---
 
-## ⚙️ Prérequis
+## 🚀 Ouvrir le guichet
 
-- Python **3.11** ou **3.12**
-- Claude Desktop installé (version non-Store)
+Il vous faut **Python 3.11 ou 3.12** et **Claude Desktop**, dans sa version hors Microsoft Store.
 
----
-
-## 🚀 Installation
+### 1. Récupérer le projet
 
 ```bash
-# 1. Cloner ou extraire le projet
-cd mcp-rag-server
-
-# 2. Créer l'environnement virtuel
+git clone https://github.com/amine-LabsCraft/MCP-RAG-Server.git
+cd MCP-RAG-Server/mcp-rag-server/mcp-rag-server
 python -m venv .venv
-source .venv/bin/activate        # Linux/macOS
-.venv\Scripts\activate.bat       # Windows cmd
+```
 
-# 3. Installer les dépendances
+| Système | Activer l'environnement |
+|---|---|
+| Windows PowerShell | `.venv\Scripts\Activate.ps1` |
+| Windows CMD | `.venv\Scripts\activate.bat` |
+| Linux ou macOS | `source .venv/bin/activate` |
+
+```bash
 pip install -e ".[dev]"
+```
 
-# 4. Configurer
-cp .env.example .env
+### 2. Indiquer vos chemins
 
-# 5. Créer la base de données de démo
-python scripts/setup_db.py
+Créez un fichier `.env` dans ce même dossier, avec des chemins **complets** :
 
-# 6. Indexer les documents
-python scripts/ingest_docs.py
+```env
+DB_PATH=C:/chemin/vers/MCP-RAG-Server/mcp-rag-server/mcp-rag-server/data/app.db
+DOCS_DIR=C:/chemin/vers/MCP-RAG-Server/mcp-rag-server/mcp-rag-server/docs
+INDEX_DIR=C:/chemin/vers/MCP-RAG-Server/mcp-rag-server/mcp-rag-server/data/index
+```
 
-# 7. Vérifier que tout fonctionne
+> [!IMPORTANT]
+> Cette étape est obligatoire. Sans ce fichier, le serveur cherche les données dans un dossier qui n'existe pas chez vous.
+
+### 3. Vérifier
+
+La base et l'index de démo sont déjà fournis. Lancez simplement :
+
+```bash
 python scripts/test_tools.py
 ```
 
----
+Au premier lancement, le modèle de recherche se télécharge (environ 80 Mo). Ensuite, plus besoin d'Internet pour chercher.
 
-## 🔌 Connexion à Claude Desktop
+### 4. Présenter le serveur à Claude
 
-Ajouter dans `%APPDATA%\Claude\claude_desktop_config.json` (Windows) ou `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) :
+Ouvrez le fichier de configuration de Claude Desktop :
+
+| Système | Emplacement |
+|---|---|
+| Windows | `%APPDATA%\Claude\claude_desktop_config.json` |
+| macOS | `~/Library/Application Support/Claude/claude_desktop_config.json` |
+
+Ajoutez-y le serveur, avec le chemin complet du Python de votre `.venv` :
 
 ```json
 {
   "mcpServers": {
     "mcp-rag-server": {
-      "command": "/chemin/absolu/.venv/bin/python",
-      "args": ["-m", "mcp_server"],
-      "cwd": "/chemin/absolu/mcp-rag-server"
+      "command": "C:/chemin/vers/MCP-RAG-Server/mcp-rag-server/mcp-rag-server/.venv/Scripts/python.exe",
+      "args": ["-m", "mcp_server"]
     }
   }
 }
 ```
 
-Redémarrer Claude Desktop. Le connecteur **mcp-rag-server** apparaît dans `+ → Connecteurs`.
+Sous macOS, le chemin se termine par `.venv/bin/python`. Redémarrez Claude Desktop : le guichet est ouvert. 🎉
 
 ---
 
-## 💬 Utilisation
+## 📥 Ranger vos propres documents
 
-Dans un projet Claude Desktop avec les instructions système adaptées, posez des questions en langage naturel :
-
-```
-Quel est le chiffre d'affaires par catégorie ?
-Quels sont les 3 meilleurs clients ?
-Quelle est la politique de retours ?
-Quels délais de livraison pour l'Europe ?
-```
-
-Claude traduit automatiquement en SQL ou recherche sémantique selon le contexte.
-
----
-
-## 📁 Structure du projet
-
-```
-mcp-rag-server/
-├── mcp_server/
-│   ├── __main__.py       # Point d'entrée MCP stdio
-│   ├── db_tool.py        # Outil db_query (SQL sécurisé)
-│   └── rag_tools.py      # Outils rag_search / rag_get
-├── rag/
-│   ├── config.py         # Configuration via .env
-│   ├── chunker.py        # Découpage des documents
-│   ├── embedder.py       # Embeddings locaux (sentence-transformers)
-│   ├── store.py          # Index FAISS + métadonnées SQLite
-│   └── retriever.py      # API de recherche
-├── scripts/
-│   ├── setup_db.py       # Création base de démo
-│   ├── ingest_docs.py    # Indexation des documents
-│   ├── test_tools.py     # Smoke tests
-│   └── demo_questions.md # Exemples de questions
-├── docs/                 # Vos documents à indexer
-├── data/                 # Base SQLite + index FAISS (auto-créés)
-├── tests/                # Tests unitaires pytest
-├── .env.example          # Configuration exemple
-└── pyproject.toml        # Dépendances
-```
-
----
-
-## 🗄️ Base de données de démo
-
-```sql
-products    -- 10 produits (Electronics, Furniture, Software...)
-customers   --  8 clients (B2B/B2C, France/Allemagne/USA)
-orders      -- 15 commandes (déc. 2024 → mars 2025)
-order_items -- 26 lignes de commande
-```
-
----
-
-## 📄 Documents de démo
-
-| Fichier | Contenu |
-|---|---|
-| `politique_commerciale.md` | Tarifs, remises volume (5-15%), remises fidélité |
-| `politique_retours.md` | Retours B2C (14j), retours défaut, politique B2B |
-| `onboarding_client.md` | Étapes onboarding, SLA support P1-P4 |
-| `livraison_sla.txt` | Délais FR/EU/international, transporteurs, réclamations |
-
----
-
-## 🔧 Configuration `.env`
-
-```env
-DB_PATH=data/app.db
-DOCS_DIR=docs
-INDEX_DIR=data/index
-EMBEDDING_MODEL=all-MiniLM-L6-v2
-CHUNK_SIZE=1000
-CHUNK_OVERLAP=150
-LOG_LEVEL=INFO
-# OPENAI_API_KEY=sk-...  # Optionnel, fallback OpenAI
-```
-
----
-
-## 🧪 Tests
+1. Déposez vos fichiers `.txt` ou `.md` dans le dossier `docs/` du projet.
+2. Quittez Claude Desktop, puis recréez l'index :
 
 ```bash
-# Smoke tests (3 outils + sécurité SQL)
-python scripts/test_tools.py
+python scripts/ingest_docs.py --reset
+```
 
-# Tests unitaires
+3. Relancez Claude Desktop et posez votre question.
+
+> [!TIP]
+> Gardez l'option `--reset`. Sans elle, les documents de démo déjà indexés peuvent apparaître en double.
+
+<details>
+<summary><b>🎛️ Régler la recherche</b></summary>
+
+<br>
+
+Ajoutez ces lignes au fichier `.env` pour changer les valeurs par défaut, puis recréez l'index :
+
+| Variable | Par défaut | Rôle |
+|---|---|---|
+| `EMBEDDING_MODEL` | `all-MiniLM-L6-v2` | Modèle qui transforme les textes en vecteurs |
+| `CHUNK_SIZE` | `1000` | Taille d'un passage, en caractères |
+| `CHUNK_OVERLAP` | `150` | Partie commune entre deux passages |
+| `LOG_LEVEL` | `INFO` | Niveau de détail du journal |
+
+Vous préférez OpenAI ? Installez le paquet `openai`, puis indiquez `EMBEDDING_MODEL=openai` et `OPENAI_API_KEY`. Dans ce cas, le texte de vos documents est envoyé à OpenAI.
+
+</details>
+
+---
+
+## 🗂️ Visiter les rayons
+
+<details>
+<summary><b>🗄️ La base de démo</b> · <code>data/app.db</code></summary>
+
+<br>
+
+| Table | Lignes | Contenu |
+|---|:---:|---|
+| `products` | 10 | Produits de 5 catégories |
+| `customers` | 8 | Clients B2B et B2C, dans 5 pays |
+| `orders` | 15 | Commandes de décembre 2024 à mars 2025 |
+| `order_items` | 26 | Lignes de commande, avec quantité et prix |
+
+Pour la recréer : `python scripts/setup_db.py`.
+
+</details>
+
+<details>
+<summary><b>📄 Les documents de démo</b> · <code>docs/</code></summary>
+
+<br>
+
+| Fichier | Vous y trouverez |
+|---|---|
+| `politique_commerciale.md` | Tarifs, remises de 5 à 15 %, remise fidélité |
+| `politique_retours.md` | Rétractation, produits défectueux, règles B2B |
+| `onboarding_client.md` | Accueil d'un client, engagements du support |
+| `livraison_sla.txt` | Délais, transporteurs, réclamations |
+
+</details>
+
+<details>
+<summary><b>📁 La structure du projet</b></summary>
+
+<br>
+
+```text
+MCP-RAG-Server/
+├── docs/images/              # Visuels animés de ce README
+└── mcp-rag-server/mcp-rag-server/
+    ├── mcp_server/
+    │   ├── __main__.py       # Point d'entrée du serveur
+    │   ├── db_tool.py        # db_query et ses contrôles
+    │   └── rag_tools.py      # rag_search et rag_get
+    ├── rag/
+    │   ├── config.py         # Réglages lus dans .env
+    │   ├── chunker.py        # Découpage des documents
+    │   ├── embedder.py       # Passage du texte aux vecteurs
+    │   ├── store.py          # Index FAISS et textes
+    │   └── retriever.py      # Recherche
+    ├── scripts/              # Base de démo, indexation, vérification
+    ├── docs/                 # Documents à indexer
+    ├── data/                 # Base SQLite et index
+    └── tests/                # Tests pytest
+```
+
+</details>
+
+<details>
+<summary><b>🧪 Les tests</b></summary>
+
+<br>
+
+```bash
 pytest tests/ -v
 ```
 
----
+47 tests couvrent le découpage des documents, l'index et les contrôles SQL.
 
-## 📦 Dépendances principales
-
-| Package | Version | Rôle |
-|---|---|---|
-| `mcp` | ≥1.0.0 | Protocole MCP |
-| `sentence-transformers` | ≥2.7.0 | Embeddings locaux |
-| `faiss-cpu` | ≥1.7.4 | Index vectoriel |
-| `aiosqlite` | ≥0.19.0 | SQLite async |
-| `pydantic` | ≥2.5.0 | Validation config |
+</details>
 
 ---
 
-## 🔒 Sécurité SQL
+## 🔧 En cas de panne
 
-Le moteur SQL refuse toute opération d'écriture via deux couches de protection :
+<details>
+<summary><b>Claude ne voit pas les outils</b></summary>
 
-1. **Liste blanche** — seuls `SELECT`, `WITH`, `EXPLAIN`, `PRAGMA` sont autorisés
-2. **Liste noire** — 17 mots-clés bloqués : `INSERT`, `UPDATE`, `DELETE`, `DROP`, `CREATE`, `ALTER`, `REPLACE`, `TRUNCATE`, `ATTACH`, `DETACH`, `VACUUM`, `REINDEX`, `SAVEPOINT`, `ROLLBACK`, `COMMI[...]
-3. **Connexion read-only** — SQLite ouvert en mode `uri=ro`
+<br>
+
+- Le chemin de `command` est-il complet, et pointe-t-il vers le Python du `.venv` ?
+- Le fichier JSON est-il valide ? Une virgule de trop suffit à le bloquer.
+- Avez-vous complètement quitté Claude Desktop avant de le relancer ?
+
+</details>
+
+<details>
+<summary><b>« Database not found »</b></summary>
+
+<br>
+
+Vérifiez le chemin `DB_PATH` dans votre fichier `.env`. Si la base a disparu, recréez-la avec `python scripts/setup_db.py`.
+
+</details>
+
+<details>
+<summary><b>La recherche ne trouve rien, ou répète le même passage</b></summary>
+
+<br>
+
+L'index n'est plus aligné avec les documents. Recréez-le avec `python scripts/ingest_docs.py --reset`.
+
+</details>
+
+<details>
+<summary><b>Le serveur met du temps à démarrer</b></summary>
+
+<br>
+
+C'est normal : le modèle de recherche se charge au démarrage, ce qui peut prendre une quinzaine de secondes. Ensuite, les recherches sont presque immédiates.
+
+Si le démarrage échoue la toute première fois, lancez `python scripts/test_tools.py` pour télécharger le modèle, puis relancez Claude Desktop.
+
+</details>
 
 ---
 
-## 📝 Licence
+## 🏷️ Fiche de prêt : auteur et licence
 
-MIT
+<p align="center">
+  <a href="https://amine-aitali-5752.netlify.app/"><img src="./docs/images/fiche_de_pret.svg" alt="Fiche de prêt de MCP RAG Server. Auteur : Amine Ait Ali. Emprunteur : vous. Retour prévu : jamais. Tampon : licence MIT, emprunt libre." width="100%"></a>
+</p>
 
----
-
-## 👤 Auteur
-
-**Amine Ait Ali**  
-- GitHub: [@amine-LabsCraft](https://github.com/amine-LabsCraft)  
-- Portfolio: [amine-aitali-5752.netlify.app](https://amine-aitali-5752.netlify.app/)
+| 📇 Votre emprunt | |
+|---|---|
+| ✍️ **Auteur** | Amine Ait Ali : [GitHub](https://github.com/amine-LabsCraft), [portfolio](https://amine-aitali-5752.netlify.app/) |
+| 📜 **Conditions** | Projet sous [licence MIT](https://github.com/amine-LabsCraft/telecom-fraud-detection/blob/main/LICENSE) |
+| 📅 **Retour prévu** | Jamais, gardez-le et adaptez-le |
+| ⭐ **Amende de retard** | Aucune, mais une étoile sur GitHub fait toujours plaisir |

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" role="img">
+<title>Recherche par le sens : la question « Quels délais de livraison pour l'Europe ? » se place parmi 14 passages. Les trois plus proches sont Livraison passage 1 (0,57), Livraison passage 2 (0,37) et Commerciale passage 1 (0,36).</title>
+<style>
+text { font-family: "Segoe UI", system-ui, sans-serif; fill: #ffffff; }
+.qh { font-size: 24px; fill: #b9d3cc; }
+.qt { font-size: 29px; font-weight: 700; }
+.r { font-size: 26px; font-weight: 600; }
+.sc { font-size: 28px; font-weight: 700; text-anchor: end; }
+.lg { font-size: 21px; fill: #b9d3cc; }
+.lk { fill: none; stroke: #ffffff; stroke-width: 4; stroke-dasharray: 100; }
+.hit, .qp, .wave { transform-box: fill-box; transform-origin: center; }
+.hit { stroke: #ffffff; stroke-width: 5; }
+.wave { fill: none; stroke: #ffffff; stroke-width: 3; opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .qp { animation: drop 9s ease-out infinite; }
+  .wave { animation: wave 9s ease-out infinite; }
+  .lk { animation: link 9s ease-out infinite; }
+  .hit { animation: hit 9s ease-out infinite; }
+  .res { animation: show 9s ease-out infinite; }
+  .l1, .h1, .e1 { animation-delay: .5s; }
+  .l2, .h2, .e2 { animation-delay: 1s; }
+}
+@keyframes drop { 0% { transform: translateY(-70px); opacity: 0; } 8%, 94% { transform: none; opacity: 1; } 99%, 100% { opacity: 0; } }
+@keyframes wave { 0%, 8% { transform: scale(.1); opacity: .9; } 30%, 100% { transform: scale(1); opacity: 0; } }
+@keyframes link { 0%, 16% { stroke-dashoffset: 100; opacity: 1; } 24%, 80% { stroke-dashoffset: 0; opacity: 1; } 85%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes hit { 0%, 22% { transform: scale(1); stroke-opacity: 0; } 27% { transform: scale(1.5); stroke-opacity: 1; } 32%, 80% { transform: scale(1.25); stroke-opacity: 1; } 85%, 100% { transform: scale(1); stroke-opacity: 0; } }
+@keyframes show { 0%, 24% { opacity: 0; transform: translateX(-16px); } 30%, 80% { opacity: 1; transform: none; } 85%, 100% { opacity: 0; } }
+</style>
+<defs><clipPath id="m"><rect x="30" y="30" width="640" height="450" rx="14"/></clipPath></defs>
+<rect width="1200" height="540" rx="16" fill="#0f2622"/>
+<rect x="30" y="30" width="640" height="450" rx="14" fill="#18372f"/>
+<path d="M190 30V480M350 30V480M510 30V480M30 142H670M30 255H670M30 367H670" stroke="#2f5a4e" stroke-opacity=".5" stroke-width="2"/>
+<g clip-path="url(#m)"><circle class="wave" cx="116" cy="124" r="420"/></g>
+<path class="lk l0" pathLength="100" d="M116 124L244 104"/>
+<path class="lk l1" pathLength="100" d="M116 124L182 267"/>
+<path class="lk l2" pathLength="100" d="M116 124L451 80"/>
+<circle class="hit h0" cx="244" cy="104" r="12" fill="#ffc857"/>
+<circle class="hit h1" cx="182" cy="267" r="12" fill="#ffc857"/>
+<circle cx="96" cy="205" r="12" fill="#ffc857"/>
+<circle cx="90" cy="215" r="12" fill="#ffc857"/>
+<circle cx="575" cy="289" r="12" fill="#7cc4ff"/>
+<circle cx="448" cy="342" r="12" fill="#7cc4ff"/>
+<circle cx="439" cy="266" r="12" fill="#7cc4ff"/>
+<circle cx="386" cy="440" r="12" fill="#7cc4ff"/>
+<circle class="hit h2" cx="451" cy="80" r="12" fill="#ff8a75"/>
+<circle cx="598" cy="126" r="12" fill="#ff8a75"/>
+<circle cx="533" cy="157" r="12" fill="#ff8a75"/>
+<circle cx="565" cy="161" r="12" fill="#7be0b0"/>
+<circle cx="630" cy="203" r="12" fill="#7be0b0"/>
+<circle cx="610" cy="173" r="12" fill="#7be0b0"/>
+<g class="qp"><circle cx="116" cy="124" r="22" fill="#ffffff"/><text x="116" y="134" text-anchor="middle" style="font-size: 29px; font-weight: 700; fill: #1c332d">?</text></g>
+<text class="qh" x="730" y="70">Vous demandez</text>
+<text class="qt" x="730" y="112">Quels délais de livraison</text><text class="qt" x="730" y="148">pour l'Europe ?</text>
+<g class="res e0"><circle cx="742" cy="222" r="10" fill="#ffc857"/><text class="r" x="764" y="231">Livraison, passage 1</text><text class="sc" x="1150" y="231">0,57</text><rect x="732" y="246" width="418" height="10" rx="5" fill="#2f5a4e"/><rect x="732" y="246" width="239" height="10" rx="5" fill="#ffc857"/></g>
+<g class="res e1"><circle cx="742" cy="308" r="10" fill="#ffc857"/><text class="r" x="764" y="317">Livraison, passage 2</text><text class="sc" x="1150" y="317">0,37</text><rect x="732" y="332" width="418" height="10" rx="5" fill="#2f5a4e"/><rect x="732" y="332" width="156" height="10" rx="5" fill="#ffc857"/></g>
+<g class="res e2"><circle cx="742" cy="394" r="10" fill="#ff8a75"/><text class="r" x="764" y="403">Commerciale, passage 1</text><text class="sc" x="1150" y="403">0,36</text><rect x="732" y="418" width="418" height="10" rx="5" fill="#2f5a4e"/><rect x="732" y="418" width="151" height="10" rx="5" fill="#ff8a75"/></g>
+<circle cx="60" cy="506" r="9" fill="#ffc857"/><text class="lg" x="76" y="513">Livraison</text><circle cx="210" cy="506" r="9" fill="#7cc4ff"/><text class="lg" x="226" y="513">Onboarding</text><circle cx="372" cy="506" r="9" fill="#ff8a75"/><text class="lg" x="388" y="513">Commerciale</text><circle cx="546" cy="506" r="9" fill="#7be0b0"/><text class="lg" x="562" y="513">Retours</text>
+<text class="lg" x="730" y="482">14 passages, 384 dimensions</text>
+</svg>
