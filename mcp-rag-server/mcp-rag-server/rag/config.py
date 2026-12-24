@@ -10,19 +10,17 @@ from dotenv import load_dotenv
 from pydantic import BaseModel, Field, field_validator
 
 # Load .env from project root (two levels up from this file)
-_PROJECT_ROOT = Path(__file__).parent.parent
+_PROJECT_ROOT = Path(__file__).resolve().parent.parent
 load_dotenv(_PROJECT_ROOT / ".env", override=True)
-
-_BASE = Path("C:/Users/amine/Downloads/mcp-rag-server/mcp-rag-server")
 
 
 class Settings(BaseModel):
     """All tuneable knobs in one place."""
 
     # Paths
-    db_path: Path = Field(default=_BASE / "data/app.db")
-    docs_dir: Path = Field(default=_BASE / "docs")
-    index_dir: Path = Field(default=_BASE / "data/index")
+    db_path: Path = Field(default=_PROJECT_ROOT / "data/app.db")
+    docs_dir: Path = Field(default=_PROJECT_ROOT / "docs")
+    index_dir: Path = Field(default=_PROJECT_ROOT / "data/index")
 
     # Embedding
     embedding_model: str = Field(default="all-MiniLM-L6-v2")
@@ -39,14 +37,16 @@ class Settings(BaseModel):
     @field_validator("db_path", "docs_dir", "index_dir", mode="before")
     @classmethod
     def _to_path(cls, v: str | Path) -> Path:
-        return Path(v)
+        # Relative paths start at the project folder, not at the current one:
+        # Claude Desktop launches the server from its own directory.
+        return _PROJECT_ROOT / v
 
     @classmethod
     def from_env(cls) -> "Settings":
         return cls(
-            db_path=Path(os.getenv("DB_PATH", str(_BASE / "data/app.db"))),
-            docs_dir=Path(os.getenv("DOCS_DIR", str(_BASE / "docs"))),
-            index_dir=Path(os.getenv("INDEX_DIR", str(_BASE / "data/index"))),
+            db_path=Path(os.getenv("DB_PATH", str(_PROJECT_ROOT / "data/app.db"))),
+            docs_dir=Path(os.getenv("DOCS_DIR", str(_PROJECT_ROOT / "docs"))),
+            index_dir=Path(os.getenv("INDEX_DIR", str(_PROJECT_ROOT / "data/index"))),
             embedding_model=os.getenv("EMBEDDING_MODEL", "all-MiniLM-L6-v2"),
             openai_api_key=os.getenv("OPENAI_API_KEY"),
             openai_embedding_model=os.getenv(

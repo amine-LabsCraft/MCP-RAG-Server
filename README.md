@@ -183,22 +183,12 @@ python -m venv .venv
 pip install -e ".[dev]"
 ```
 
-### 2. Indiquer vos chemins
+> [!NOTE]
+> Sous Windows, choisissez un dossier dont le chemin ne contient pas d'accent. Sinon, FAISS ne peut pas ouvrir l'index.
 
-Créez un fichier `.env` dans ce même dossier, avec des chemins **complets** :
+### 2. Vérifier
 
-```env
-DB_PATH=C:/chemin/vers/MCP-RAG-Server/mcp-rag-server/mcp-rag-server/data/app.db
-DOCS_DIR=C:/chemin/vers/MCP-RAG-Server/mcp-rag-server/mcp-rag-server/docs
-INDEX_DIR=C:/chemin/vers/MCP-RAG-Server/mcp-rag-server/mcp-rag-server/data/index
-```
-
-> [!IMPORTANT]
-> Cette étape est obligatoire. Sans ce fichier, le serveur cherche les données dans un dossier qui n'existe pas chez vous.
-
-### 3. Vérifier
-
-La base et l'index de démo sont déjà fournis. Lancez simplement :
+Rien à configurer : la base et l'index de démo sont fournis, et le serveur les retrouve tout seul. Lancez simplement :
 
 ```bash
 python scripts/test_tools.py
@@ -206,7 +196,7 @@ python scripts/test_tools.py
 
 Au premier lancement, le modèle de recherche se télécharge (environ 80 Mo). Ensuite, plus besoin d'Internet pour chercher.
 
-### 4. Présenter le serveur à Claude
+### 3. Présenter le serveur à Claude
 
 Ouvrez le fichier de configuration de Claude Desktop :
 
@@ -247,18 +237,23 @@ python scripts/ingest_docs.py --reset
 > Gardez l'option `--reset`. Sans elle, les documents de démo déjà indexés peuvent apparaître en double.
 
 <details>
-<summary><b>🎛️ Régler la recherche</b></summary>
+<summary><b>🎛️ Changer les réglages</b></summary>
 
 <br>
 
-Ajoutez ces lignes au fichier `.env` pour changer les valeurs par défaut, puis recréez l'index :
+Tout fonctionne sans réglage. Pour changer une valeur, créez un fichier `.env` à côté de `pyproject.toml`, écrivez une ligne par variable, par exemple `DOCS_DIR=mes_documents`, puis recréez l'index.
 
 | Variable | Par défaut | Rôle |
 |---|---|---|
+| `DB_PATH` | `data/app.db` | Base SQLite à interroger |
+| `DOCS_DIR` | `docs` | Dossier des documents à indexer |
+| `INDEX_DIR` | `data/index` | Dossier où ranger l'index |
 | `EMBEDDING_MODEL` | `all-MiniLM-L6-v2` | Modèle qui transforme les textes en vecteurs |
 | `CHUNK_SIZE` | `1000` | Taille d'un passage, en caractères |
 | `CHUNK_OVERLAP` | `150` | Partie commune entre deux passages |
 | `LOG_LEVEL` | `INFO` | Niveau de détail du journal |
+
+Un chemin relatif part toujours du dossier du projet. Un chemin complet est gardé tel quel.
 
 Vous préférez OpenAI ? Installez le paquet `openai`, puis indiquez `EMBEDDING_MODEL=openai` et `OPENAI_API_KEY`. Dans ce cas, le texte de vos documents est envoyé à OpenAI.
 
@@ -334,7 +329,7 @@ MCP-RAG-Server/
 pytest tests/ -v
 ```
 
-47 tests couvrent le découpage des documents, l'index et les contrôles SQL.
+50 tests couvrent le découpage des documents, l'index, les chemins et les contrôles SQL.
 
 </details>
 
@@ -358,7 +353,8 @@ pytest tests/ -v
 
 <br>
 
-Vérifiez le chemin `DB_PATH` dans votre fichier `.env`. Si la base a disparu, recréez-la avec `python scripts/setup_db.py`.
+- **Base de démo** : recréez-la avec `python scripts/setup_db.py`.
+- **Votre propre base** : vérifiez `DB_PATH` dans votre fichier `.env`. Ne lancez pas `setup_db.py`, qui y ajouterait les tables de démo.
 
 </details>
 
@@ -367,7 +363,8 @@ Vérifiez le chemin `DB_PATH` dans votre fichier `.env`. Si la base a disparu, r
 
 <br>
 
-L'index n'est plus aligné avec les documents. Recréez-le avec `python scripts/ingest_docs.py --reset`.
+- L'index n'est plus aligné avec les documents : recréez-le avec `python scripts/ingest_docs.py --reset`.
+- Sous Windows, vérifiez que le chemin du projet ne contient pas d'accent.
 
 </details>
 
