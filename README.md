@@ -390,6 +390,6 @@ Si le démarrage échoue la toute première fois, lancez `python scripts/test_to
 | 📇 Votre emprunt | |
 |---|---|
 | ✍️ **Auteur** | Amine Ait Ali : [GitHub](https://github.com/amine-LabsCraft), [portfolio](https://amine-aitali-5752.netlify.app/) |
-| 📜 **Conditions** | Projet sous [licence MIT](https://github.com/amine-LabsCraft/telecom-fraud-detection/blob/main/LICENSE) |
+| 📜 **Conditions** | Projet sous [licence MIT](./LICENSE) |
 | 📅 **Retour prévu** | Jamais, gardez-le et adaptez-le |
 | ⭐ **Amende de retard** | Aucune, mais une étoile sur GitHub fait toujours plaisir |
