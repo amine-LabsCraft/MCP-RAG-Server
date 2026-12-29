@@ -8,7 +8,7 @@ A local **Model Context Protocol (MCP)** server exposing three tools to Claude D
 | `rag_search` | Semantic search over internal documents (.txt / .md) |
 | `rag_get` | Retrieve a full passage by exact identifiers (for citations) |
 
-Everything runs **100 % locally** – no cloud dependency required. Embeddings use [sentence-transformers](https://www.sbert.net/), the vector index is [FAISS](https://github.com/facebookresearch/faiss), and the database is SQLite.
+Your database, documents and index **stay on your computer**; only the results needed for the answer are sent to Claude. Embeddings use [sentence-transformers](https://www.sbert.net/), the vector index is [FAISS](https://github.com/facebookresearch/faiss), and the database is SQLite.
 
 ---
 
@@ -44,9 +44,9 @@ mcp-rag-server/
 ├── tests/               # pytest unit tests
 │   ├── test_db_tool.py
 │   ├── test_chunker.py
+│   ├── test_config.py
 │   └── test_store.py
 ├── pyproject.toml
-├── .env.example
 └── README.md
 ```
 
@@ -72,13 +72,11 @@ pip install -e ".[dev]"
 
 > **First run note:** `sentence-transformers` will download the embedding model (~80 MB for `all-MiniLM-L6-v2`) on first use and cache it in `~/.cache/torch/sentence_transformers`.
 
-### Step 3 – Configure environment
+### Step 3 – Configure (optional)
 
-```bash
-cp .env.example .env
-# Edit .env if needed (paths, model name, log level)
-# Defaults work out of the box.
-```
+Nothing to do: the project finds its own folders.
+
+To change a path, the model or the log level, create a `.env` file next to `pyproject.toml` (see [Configuration reference](#configuration-reference-env)).
 
 ### Step 4 – Create the demo database
 
@@ -98,21 +96,18 @@ Output example:
 ### Step 5 – Index the documents
 
 ```bash
-python scripts/ingest_docs.py
+python scripts/ingest_docs.py --reset
 ```
 
 Output example:
 ```
-09:00:05 [INFO] rag.chunker – Parsed 4 files → 18 chunks total
-09:00:07 [INFO] rag.store – Added 18 new chunks to the store.
+09:00:05 [INFO] rag.chunker – Parsed 4 files → 14 chunks total
+09:00:07 [INFO] rag.store – Added 14 new chunks to the store.
 
-✅  Ingested 18 chunks  |  Index total: 18 chunks
+✅  Ingested 14 chunks  |  Index total: 14 chunks
 ```
 
-To reset the index and re-ingest from scratch:
-```bash
-python scripts/ingest_docs.py --reset
-```
+`--reset` rebuilds the index from scratch. Without it, only new passages are added, and a modified document keeps its old text.
 
 ### Step 6 – Connect Claude Desktop
 
@@ -264,6 +259,8 @@ Returns:
 | `LOG_LEVEL` | `INFO` | Python logging level |
 | `OPENAI_API_KEY` | *(unset)* | Required only if `EMBEDDING_MODEL=openai` |
 
+Relative paths start at the project folder. Absolute paths are kept as they are.
+
 ### Using OpenAI embeddings (fallback)
 
 1. Set `EMBEDDING_MODEL=openai` in `.env`.
@@ -276,7 +273,7 @@ Returns:
 ## Adding your own documents
 
 1. Drop `.txt` or `.md` files into `docs/`.
-2. Run `python scripts/ingest_docs.py` (new files are detected automatically; already-indexed chunks are skipped).
+2. Run `python scripts/ingest_docs.py --reset`.
 3. Restart Claude Desktop (or the MCP server process).
 
 ---
@@ -320,7 +317,8 @@ LIMIT 3;
 |---|---|
 | `ModuleNotFoundError: mcp` | Run `pip install -e ".[dev]"` inside the venv |
 | `FileNotFoundError: data/app.db` | Run `python scripts/setup_db.py` |
-| `rag_search returns []` | Run `python scripts/ingest_docs.py` |
+| `rag_search returns []` | Run `python scripts/ingest_docs.py --reset` |
+| Index cannot be opened on Windows | Move the project to a folder whose path has no accented characters |
 | Model download hangs | Check your internet connection (first run only) |
 | `python -m mcp_server` crashes | Check logs; ensure `.env` paths exist |
 | Claude Desktop doesn't see tools | Verify `cwd` and `command` paths in `claude_desktop_config.json` are absolute |

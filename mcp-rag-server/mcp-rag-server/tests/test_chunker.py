@@ -108,3 +108,25 @@ class TestParseDirectory:
     def test_empty_directory(self, tmp_path: Path):
         chunks = parse_directory(tmp_path)
         assert chunks == []
+
+
+class TestPortableIndex:
+    """The index must not depend on where the project is stored."""
+
+    @staticmethod
+    def _docs(folder: Path) -> Path:
+        docs = folder / "docs"
+        (docs / "rh").mkdir(parents=True)
+        (docs / "retours.md").write_text("Retour sous 14 jours.", encoding="utf-8")
+        (docs / "rh" / "conges.txt").write_text("25 jours par an.", encoding="utf-8")
+        return docs
+
+    def test_source_path_is_relative(self, tmp_path: Path):
+        chunks = parse_directory(self._docs(tmp_path))
+        assert sorted(c.source_path for c in chunks) == ["retours.md", "rh/conges.txt"]
+
+    def test_ids_do_not_depend_on_location(self, tmp_path: Path):
+        first = parse_directory(self._docs(tmp_path / "a"))
+        second = parse_directory(self._docs(tmp_path / "b"))
+        assert [c.doc_id for c in first] == [c.doc_id for c in second]
+        assert [c.chunk_id for c in first] == [c.chunk_id for c in second]

@@ -8,7 +8,7 @@ Un serveur MCP local qui donne à **Claude Desktop** accès à 3 outils :
 - 🔍 **`rag_search`** — chercher dans vos documents internes (.txt / .md)
 - 📄 **`rag_get`** — récupérer un passage exact pour citation
 
-Tout tourne **en local**, pas de cloud, pas de Docker.
+Votre base, vos documents et l'index restent **sur votre ordinateur**, sans Docker. Seuls les résultats utiles à la réponse sont transmis à Claude.
 
 ---
 
@@ -60,14 +60,15 @@ pip install -e ".[dev]"
 
 ---
 
-### Étape 4 — Configurer l'environnement
+### Étape 4 — Configurer (facultatif)
 
-```bash
-cp .env.example .env
+Rien à faire : le projet retrouve ses dossiers tout seul.
+
+Pour changer un chemin ou le modèle d'embedding, créer un fichier `.env` à côté de `pyproject.toml`, avec une ligne par réglage :
+
+```env
+DOCS_DIR=mes_documents
 ```
-
-Le fichier `.env` par défaut fonctionne sans modification.  
-Optionnel : ouvrir `.env` pour changer les chemins ou le modèle d'embedding.
 
 ---
 
@@ -78,12 +79,12 @@ Optionnel : ouvrir `.env` pour changer les chemins ou le modèle d'embedding.
 python scripts/setup_db.py
 
 # Indexe les documents dans docs/ (première fois : télécharge le modèle ~80 Mo)
-python scripts/ingest_docs.py
+python scripts/ingest_docs.py --reset
 ```
 
 Résultat attendu pour `ingest_docs.py` :
 ```
-✅  Ingested 18 chunks  |  Index total: 18 chunks
+✅  Ingested 14 chunks  |  Index total: 14 chunks
 ```
 
 ---
@@ -170,7 +171,7 @@ Voir `scripts/demo_questions.md` pour 10 prompts complets.
 1. Copier vos fichiers `.txt` ou `.md` dans le dossier `docs/`
 2. Relancer l'indexation :
    ```bash
-   python scripts/ingest_docs.py
+   python scripts/ingest_docs.py --reset
    ```
 3. Redémarrer Claude Desktop
 
@@ -193,7 +194,8 @@ order_items → 26 lignes de commande
 |---|---|
 | `ModuleNotFoundError` | Vérifier que le venv est activé : `source .venv/bin/activate` |
 | `FileNotFoundError: data/app.db` | Relancer `python scripts/setup_db.py` |
-| `rag_search` renvoie `[]` | Relancer `python scripts/ingest_docs.py` |
+| `rag_search` renvoie `[]` | Relancer `python scripts/ingest_docs.py --reset` |
+| L'index ne s'ouvre pas sous Windows | Déplacer le projet dans un dossier dont le chemin ne contient pas d'accent |
 | Claude Desktop ne voit pas les outils | Vérifier les chemins **absolus** dans `claude_desktop_config.json` et redémarrer |
 | Erreur au premier `ingest_docs.py` | Connexion internet requise pour télécharger le modèle (~80 Mo, une seule fois) |
 | `python --version` < 3.11 | Installer Python 3.11+ depuis python.org |

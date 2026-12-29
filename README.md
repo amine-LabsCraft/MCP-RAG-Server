@@ -234,7 +234,7 @@ python scripts/ingest_docs.py --reset
 3. Relancez Claude Desktop et posez votre question.
 
 > [!TIP]
-> Gardez l'option `--reset`. Sans elle, les documents de démo déjà indexés peuvent apparaître en double.
+> Gardez l'option `--reset`. Sans elle, un document modifié garde son ancien texte dans l'index.
 
 <details>
 <summary><b>🎛️ Changer les réglages</b></summary>
@@ -329,7 +329,7 @@ MCP-RAG-Server/
 pytest tests/ -v
 ```
 
-50 tests couvrent le découpage des documents, l'index, les chemins et les contrôles SQL.
+52 tests couvrent le découpage des documents, l'index, les chemins et les contrôles SQL.
 
 </details>
 

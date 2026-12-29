@@ -18,7 +18,7 @@ class Chunk:
     doc_id: str          # stable hash of the file path
     chunk_id: str        # stable hash of (doc_id + chunk index)
     title: str           # document filename (without extension)
-    source_path: str     # relative path of the source file
+    source_path: str     # path relative to the documents folder
     text: str            # full chunk text
     chunk_index: int     # 0-based position in document
     char_start: int      # character offset in original document
@@ -101,8 +101,15 @@ def parse_file(
     path: Path,
     chunk_size: int = 1000,
     overlap: int = 150,
+    root: Path | None = None,
 ) -> list[Chunk]:
-    """Read a .txt or .md file and return all its chunks."""
+    """
+    Read a .txt or .md file and return all its chunks.
+
+    With *root*, the path is stored relative to it: identifiers are then the
+    same on every computer, and the index keeps no personal folder name.
+    """
+    source = path.relative_to(root).as_posix() if root else str(path)
     raw = path.read_text(encoding="utf-8", errors="replace")
     text = _clean_text(raw)
 
@@ -110,7 +117,7 @@ def parse_file(
         logger.warning("Empty file skipped: %s", path)
         return []
 
-    doc_id = _stable_id(str(path))
+    doc_id = _stable_id(source)
     title = path.stem.replace("_", " ").replace("-", " ").title()
 
     offsets = chunk_text(text, chunk_size=chunk_size, overlap=overlap)
@@ -127,7 +134,7 @@ def parse_file(
                 doc_id=doc_id,
                 chunk_id=chunk_id,
                 title=title,
-                source_path=str(path),
+                source_path=source,
                 text=chunk_text_slice,
                 chunk_index=idx,
                 char_start=start,
@@ -160,7 +167,9 @@ def parse_directory(
 
     for file_path in files:
         try:
-            chunks = parse_file(file_path, chunk_size=chunk_size, overlap=overlap)
+            chunks = parse_file(
+                file_path, chunk_size=chunk_size, overlap=overlap, root=docs_dir
+            )
             all_chunks.extend(chunks)
         except Exception as exc:  # noqa: BLE001
             logger.error("Failed to parse %s: %s", file_path, exc)
